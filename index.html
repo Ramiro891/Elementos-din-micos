@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Motion Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+  <div id="scroll-bar"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <span class="logo">motion.lab</span>
+    <div class="links">
+      <a href="#s-scroll">Scroll</a>
+      <a href="#s-toggle">Toggle</a>
+      <a href="#s-mouse">Mouse</a>
+      <a href="#s-carrusel">Carrusel</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="grid-bg"></div>
+    <div class="hero-inner">
+      <span class="tag"><i class="dot"></i> CSS3 · JS ES6+</span>
+      <h1>ANIMACIONES<br><span class="ac">&amp;</span><br>TRANSICIONES</h1>
+      <p>Scroll · Show/Hide · Mouse · Carrusel</p>
+    </div>
+    <div class="hint"><span class="arr">↓</span> scroll</div>
+  </section>
+
+  <!-- 01 SCROLL -->
+  <section id="s-scroll">
+    <span class="num-bg">01</span>
+    <p class="tag-sec">// 01 — Scroll Reveal</p>
+    <h2>SCROLL<br>REVEAL</h2>
+    <p class="desc">Elementos que aparecen al entrar al viewport con <strong>IntersectionObserver</strong> y efecto cascada.</p>
+    <div class="cards">
+      <div class="rcard"><div class="ico g">🎯</div><h3>IntersectionObserver</h3><p>Detecta visibilidad sin escuchar scroll constantemente.</p><div class="bar-w"><div class="bar" data-p="85"></div></div></div>
+      <div class="rcard"><div class="ico r">⚡</div><h3>GPU Animations</h3><p>transform + opacity son aceleradas por GPU a 60fps.</p><div class="bar-w"><div class="bar" data-p="92"></div></div></div>
+      <div class="rcard"><div class="ico b">🌊</div><h3>Stagger Effect</h3><p>transition-delay escalonado para aparición en cascada.</p><div class="bar-w"><div class="bar" data-p="78"></div></div></div>
+    </div>
+  </section>
+
+  <!-- 02 TOGGLE -->
+  <section id="s-toggle" class="dark">
+    <span class="num-bg">02</span>
+    <p class="tag-sec">// 02 — Mostrar / Ocultar</p>
+    <h2>TOGGLE<br>PANELS</h2>
+    <div class="toggle-wrap">
+      <div class="acordeon">
+        <button class="abtn" data-t="p1">¿Qué es max-height transition? <span class="ch">›</span></button>
+        <div class="apanel" id="p1"><p>Animar <code>max-height</code> de 0 a un valor fijo revela contenido suavemente con <code>overflow: hidden</code>.</p></div>
+
+        <button class="abtn" data-t="p2">¿Por qué cubic-bezier? <span class="ch">›</span></button>
+        <div class="apanel" id="p2"><p>Curvas personalizadas crean movimiento natural. <code>cubic-bezier(0.34,1.56,0.64,1)</code> genera efecto spring.</p></div>
+
+        <button class="abtn" data-t="p3">¿Cómo funciona pointer-events? <span class="ch">›</span></button>
+        <div class="apanel" id="p3"><p><code>pointer-events: none</code> + <code>opacity: 0</code> oculta el elemento sin quitarlo del DOM.</p></div>
+      </div>
+      <div class="modal-side">
+        <p>Los modales usan overlay + blur + animación spring al entrar.</p>
+        <button class="btn-open" id="abrir">✦ Abrir Modal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="overlay" id="modal">
+    <div class="mbox">
+      <button class="mclose" id="cerrar">✕</button>
+      <p class="tag-sec">Modal Animado</p>
+      <h3>Spring<br>Animation</h3>
+      <p>Usa <strong>cubic-bezier(0.34,1.56,0.64,1)</strong> — curva con overshoot que crea el efecto de rebote.</p>
+      <pre>.mbox {
+  transform: scale(.85) translateY(20px);
+  transition: transform .4s
+    cubic-bezier(.34,1.56,.64,1);
+}</pre>
+    </div>
+  </div>
+
+  <!-- 03 MOUSE -->
+  <section id="s-mouse">
+    <span class="num-bg">03</span>
+    <p class="tag-sec">// 03 — Mouse Events</p>
+    <h2>MOUSE<br>EVENTS</h2>
+    <p class="desc">Mueve el mouse para ver el trail. Haz clic para crear ripples.</p>
+    <div class="arena" id="arena">
+      <span class="alabel">← clic: ripple · move: trail →</span>
+      <span class="acoords" id="coords">x: 0 | y: 0</span>
+    </div>
+    <div class="spot-grid">
+      <div class="scard"><div class="sn">01</div><p>Spotlight</p></div>
+      <div class="scard"><div class="sn">02</div><p>Scale Hover</p></div>
+      <div class="scard"><div class="sn">03</div><p>Shadow Depth</p></div>
+    </div>
+  </section>
+
+  <!-- 04 CARRUSEL -->
+  <section id="s-carrusel" class="dark">
+    <span class="num-bg">04</span>
+    <p class="tag-sec">// 04 — Carrusel</p>
+    <h2>IMAGE<br>CAROUSEL</h2>
+    <p class="desc">Botones, dots, miniaturas, teclas ← → y swipe táctil.</p>
+    <div class="cw">
+      <div class="cc">
+        <div class="ct" id="ct">
+          <div class="sl s1"><div class="se">🌌</div><div class="si"><h3>Cosmos</h3><p>cubic-bezier personalizado</p></div></div>
+          <div class="sl s2"><div class="se">🌺</div><div class="si"><h3>Flora</h3><p>Autoplay con pausa en hover</p></div></div>
+          <div class="sl s3"><div class="se">🌿</div><div class="si"><h3>Botánica</h3><p>Navegación por teclado ← →</p></div></div>
+          <div class="sl s4"><div class="se">🌊</div><div class="si"><h3>Océano</h3><p>Swipe táctil en móvil</p></div></div>
+          <div class="sl s5"><div class="se">✨</div><div class="si"><h3>Luz</h3><p>Dots con animación de ancho</p></div></div>
+        </div>
+      </div>
+      <button class="cbtn prev" id="prev">←</button>
+      <button class="cbtn next" id="next">→</button>
+      <div class="dots" id="dots">
+        <div class="d on" data-i="0"></div><div class="d" data-i="1"></div>
+        <div class="d" data-i="2"></div><div class="d" data-i="3"></div><div class="d" data-i="4"></div>
+      </div>
+      <div class="cpb-w"><div class="cpb" id="cpb"></div></div>
+      <div class="thumbs" id="thumbs">
+        <div class="th on s1" data-i="0">🌌</div><div class="th s2" data-i="1">🌺</div>
+        <div class="th s3" data-i="2">🌿</div><div class="th s4" data-i="3">🌊</div>
+        <div class="th s5" data-i="4">✨</div>
+      </div>
+    </div>
+  </section>
+
+  <footer><p>motion.lab · <span>Animaciones &amp; Transiciones</span></p></footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
